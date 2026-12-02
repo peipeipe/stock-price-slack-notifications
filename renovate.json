@@ -1,0 +1,55 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 9am on monday"],
+  "labels": ["dependencies"],
+  "reviewers": ["peipeipe"],
+  "assignees": ["peipeipe"],
+  "prConcurrentLimit": 5,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "minor/patch は自動マージ",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "automerge": true
+    },
+    {
+      "description": "GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "commitMessagePrefix": "ci:",
+      "addLabels": ["github-actions", "ci/cd"]
+    },
+    {
+      "description": "npm 依存関係",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "commitMessagePrefix": "deps:"
+    },
+    {
+      "description": "npm 開発依存関係",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "commitMessagePrefix": "deps-dev:"
+    },
+    {
+      "description": "バイナリ依存・互換性に注意が必要なものはメジャー更新を自動マージしない（PRは作成する）",
+      "matchPackageNames": ["canvas", "sharp", "chartjs-node-canvas", "chart.js"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["manual-review"]
+    },
+    {
+      "description": "メジャー更新は手動レビュー",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "labels": ["security"]
+  }
+}
