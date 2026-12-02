@@ -1,10 +1,11 @@
 name: Stock Price Notification
 
 on:
-  schedule:
-    # 毎日15:37 JST (06:37 UTC) に実行
-    # :00/:30 はスケジュール実行が集中しキュー待ちが延びるため、半端な分に設定
-    - cron: '37 6 * * *'
+  # GitHub Actions の schedule は遅延するため、外部の cron サービス（cron-job.org）から
+  # repository_dispatch を呼び出して定刻に実行する
+  # 毎日15:37 JST に cron-job.org から POST /repos/{owner}/{repo}/dispatches を送信
+  repository_dispatch:
+    types: [stock-price-notification]
   workflow_dispatch: # 手動実行も可能
 
 jobs:
